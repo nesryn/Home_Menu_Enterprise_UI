@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="nes_web_home_menu.HomeMenu">
+        <div t-if="this.homeMenu.state.isOpen" class="o_nes_home_menu" role="dialog" aria-label="Home menu">
+            <div class="o_nes_home_menu_inner">
+                <div class="o_nes_home_search">
+                    <i class="oi" data-icon="search" aria-hidden="true"/>
+                    <input t-ref="this.searchRef" type="text" class="o_nes_home_search_input"
+                           t-att-placeholder="this.placeholder" t-att-value="this.state.query"
+                           t-on-input="(ev) => this.onInput(ev)" autocomplete="off" spellcheck="false"/>
+                </div>
+                <t t-set="entries" t-value="this.entries"/>
+                <div class="o_nes_apps" t-ref="this.gridRef" role="menu">
+                    <a t-foreach="this.filteredApps" t-as="app" t-key="app.id"
+                       class="o_nes_app" t-att-class="{'o_focused': this.state.focus === app_index}"
+                       t-att-href="'/odoo/' + (app.actionPath || ('action-' + app.actionID))"
+                       t-att-data-menu-xmlid="app.xmlid" role="menuitem"
+                       t-on-click.prevent="() => this.openMenu(app)"
+                       t-on-mouseenter="() => this.state.focus = app_index">
+                        <img t-if="app.iconInfo.image" class="o_nes_app_icon" t-att-src="app.iconInfo.image" alt=""/>
+                        <span t-else="" class="o_nes_app_icon o_nes_app_icon_font"
+                              t-attf-style="background: {{app.iconInfo.background}}; color: {{app.iconInfo.color}};">
+                            <i class="oi" t-att-data-icon="app.iconInfo.icon" aria-hidden="true"/>
+                        </span>
+                        <span class="o_nes_app_name" t-out="app.name"/>
+                    </a>
+                </div>
+                <div t-if="this.filteredMenus.length" class="o_nes_menu_results">
+                    <a t-foreach="this.filteredMenus" t-as="result" t-key="result.id"
+                       class="o_nes_menu_result"
+                       t-att-class="{'o_focused': this.state.focus === this.filteredApps.length + result_index}"
+                       t-att-href="'/odoo/' + (result.menu.actionPath || ('action-' + result.menu.actionID))"
+                       t-on-click.prevent="() => this.openMenu(result.menu)"
+                       t-on-mouseenter="() => this.state.focus = this.filteredApps.length + result_index">
+                        <img t-if="result.app.webIconData" class="o_nes_menu_result_icon" t-att-src="result.app.webIconData" alt=""/>
+                        <span t-out="result.label"/>
+                    </a>
+                </div>
+                <div t-if="!entries.length" class="o_nes_no_result">No app or menu matches “<t t-out="this.state.query"/>”.</div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Top bar: the apps button opens the home menu instead of a drop-down -->
+    <t t-inherit="web.NavBar.AppsMenu" t-inherit-mode="extension">
+        <!-- desktop: a button instead of the drop-down; small screens keep the side menu -->
+        <xpath expr="//div[hasclass('o_navbar_apps_menu')]" position="replace">
+            <a t-if="!this.isScopedApp" href="/odoo" class="o_menu_toggle o_nes_home_toggle border-0" data-hotkey="h"
+               title="Home Menu" t-att-class="{'o_nes_home_open': this.nesHomeMenu.isOpen}" data-available-offline=""
+               t-on-click.prevent="() => this.nesHomeMenu.toggle()">
+                <i class="oi" t-att-data-icon="this.nesHomeMenu.isOpen ? 'close' : 'apps'" aria-hidden="true"/>
+            </a>
+        </xpath>
+    </t>
+
+    <t t-inherit="web.NavBar" t-inherit-mode="extension">
+        <xpath expr="//header" position="attributes">
+            <attribute name="t-att-class">{'o_nes_home_menu_open': this.nesHomeMenu.isOpen}</attribute>
+        </xpath>
+        <xpath expr="//DropdownItem[contains(@class, 'o_menu_brand')]" position="attributes">
+            <attribute name="t-if">!this.ui.isSmall and this.currentApp and !this.nesHomeMenu.isOpen</attribute>
+        </xpath>
+        <xpath expr="//t[@t-call='web.NavBar.SectionsMenu']/.." position="attributes">
+            <attribute name="t-if">!this.ui.isSmall and !this.nesHomeMenu.isOpen</attribute>
+        </xpath>
+    </t>
+
+</templates>
