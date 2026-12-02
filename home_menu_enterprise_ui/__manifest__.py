@@ -1,7 +1,7 @@
 {
-    'name': 'Home Menu (app grid)',
+    'name': 'Home Menu (app grid) | Enterprise Home Menu for Community',
     'version': '20.0.1.0.0',
-    'category': 'Hidden/Tools',
+    'category': 'web',
     'summary': 'Full-screen home menu with an app grid and a menu search, for Odoo Community',
     'description': """
 Replaces the apps drop-down of the top bar with a full-screen home menu:
@@ -13,10 +13,10 @@ menu inside them, and keyboard navigation (type to search, arrows, Enter, Esc).
     'depends': ['web'],
     'assets': {
         'web.assets_backend': [
-            'Home_Menu_Enterprise_UI/static/src/**/*',
+            'home_menu_enterprise_ui/static/src/**/*',
         ],
         'web.assets_tests': [
-            'Home_Menu_Enterprise_UI/static/tests/tours/**/*',
+            'home_menu_enterprise_ui/static/tests/tours/**/*',
         ],
     },
     'installable': True,
