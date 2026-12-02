@@ -19,6 +19,9 @@ menu inside them, and keyboard navigation (type to search, arrows, Enter, Esc).
             'home_menu_enterprise_ui/static/tests/tours/**/*',
         ],
     },
+    'images': [
+        'static/description/thumbnail.jpg',
+    ],
     'installable': True,
     'auto_install': False,
 }
